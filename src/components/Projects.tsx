@@ -1,152 +1,308 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, Link2, Wrench } from "lucide-react";
-import SectionTitle from "@/components/SectionTitle";
-import { projects } from "@/lib/data";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowDownRight, Code2, ExternalLink } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { notes, projects } from "@/lib/data";
+import ProjectPreview from "@/components/ProjectPreview";
+import {
+  PaperLabel,
+  SectionHeading,
+} from "@/components/SketchPrimitives";
 
-type Project = typeof projects[0];
+const categories = ["Semua", "Embedded", "IoT", "Hardware"] as const;
+type Category = (typeof categories)[number];
+type Project = (typeof projects)[number];
 
-const categories = ["Semua", "Embedded", "IoT", "Hardware"];
-
-const categoryColors: Record<string, string> = {
-  Embedded: "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-800/60",
-  IoT: "bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-800/60",
-  Hardware: "bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-400 border-purple-200 dark:border-purple-800/60",
-};
-
-function ProjectCard({ project }: { project: Project }) {
+function ProjectMeta({ project }: { project: Project }) {
   return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.95 }}
-      transition={{ duration: 0.3 }}
-      className="group bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden flex flex-col"
-    >
-      {/* Card Header */}
-      <div className="relative p-6 pb-4">
-        {project.featured && (
-          <span className="absolute top-4 right-4 text-xs px-2 py-0.5 bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 rounded-full border border-amber-200 dark:border-amber-800/60 font-medium">
-            ⭐ Featured
-          </span>
-        )}
-        <div className="mb-3">
-          <span className={`text-xs px-2 py-0.5 rounded-full border font-medium ${categoryColors[project.category] || ""}`}>
-            {project.category}
-          </span>
-        </div>
-        <h3 className="font-bold text-gray-900 dark:text-white text-lg leading-snug group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
-          {project.name}
-        </h3>
-        <p className="text-gray-500 dark:text-gray-400 text-sm mt-2 leading-relaxed">
-          {project.description}
-        </p>
+    <>
+      <div className="project-tech">
+        {project.techStack.map((technology) => (
+          <span key={technology}>{technology}</span>
+        ))}
       </div>
-
-      {/* Role */}
-      <div className="px-6 pb-3">
-        <p className="text-xs text-gray-400 dark:text-gray-500">
-          <span className="font-medium text-gray-600 dark:text-gray-300">Peran: </span>
-          {project.role}
-        </p>
-        <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
-          <span className="font-medium text-gray-600 dark:text-gray-300">Periode: </span>
-          {project.period}
-        </p>
-      </div>
-
-      {/* Tech Stack */}
-      <div className="px-6 pb-4 flex-1">
-        <div className="flex items-center gap-1.5 mb-2">
-          <Wrench size={12} className="text-gray-400" />
-          <span className="text-xs text-gray-400 dark:text-gray-500 font-medium">Tech Stack</span>
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {project.techStack.map((tech) => (
-            <span
-              key={tech}
-              className="text-xs px-2 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 rounded-md"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* Links */}
-      {(project.demoUrl || project.githubUrl) && (
-        <div className="px-6 pb-6 flex gap-2">
-          {project.demoUrl && (
-            <a
-              href={project.demoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1 text-xs text-amber-600 dark:text-amber-400 hover:underline font-medium"
-            >
-              <ExternalLink size={12} /> Demo
+      {project.demoUrl || project.githubUrl ? (
+        <div className="project-links">
+          {project.demoUrl ? (
+            <a href={project.demoUrl} target="_blank" rel="noreferrer">
+              Live project <ExternalLink size={15} aria-hidden="true" />
             </a>
-          )}
-          {project.githubUrl && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1 text-xs text-gray-600 dark:text-gray-400 hover:underline font-medium"
-            >
-              <Link2 size={12} /> GitHub
+          ) : null}
+          {project.githubUrl ? (
+            <a href={project.githubUrl} target="_blank" rel="noreferrer">
+              Source <Code2 size={15} aria-hidden="true" />
             </a>
-          )}
+          ) : null}
         </div>
+      ) : (
+        <p className="project-documentation-note">
+          Dokumentasi publik belum tersedia.
+        </p>
       )}
-    </motion.div>
+    </>
   );
 }
 
 export default function Projects() {
-  const [activeCategory, setActiveCategory] = useState("Semua");
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeCategory, setActiveCategory] =
+    useState<Category>("Semua");
+  const stageRef = useRef<HTMLDivElement>(null);
+  const frameRefs = useRef<Array<HTMLElement | null>>([]);
+  const triggerRef = useRef<ScrollTrigger | null>(null);
 
-  const filtered =
+  const filteredProjects =
     activeCategory === "Semua"
       ? projects
-      : projects.filter((p) => p.category === activeCategory);
+      : projects.filter((project) => project.category === activeCategory);
+  const activeProject = projects[activeIndex];
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const stage = stageRef.current;
+    const frames = frameRefs.current.filter(
+      (frame): frame is HTMLElement => frame !== null,
+    );
+    if (!stage || !frames.length) return;
+
+    const media = gsap.matchMedia();
+    media.add(
+      "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+      () => {
+        const applyProgress = (progress: number) => {
+          const position = progress * (frames.length - 1);
+
+          frames.forEach((frame, index) => {
+            const distance = index - position;
+            const absoluteDistance = Math.abs(distance);
+            gsap.set(frame, {
+              xPercent: distance * 108,
+              y: absoluteDistance * 34,
+              scale: Math.max(0.68, 1 - absoluteDistance * 0.14),
+              rotate: distance * 1.8,
+              opacity:
+                absoluteDistance > 1.45
+                  ? 0
+                  : Math.max(0.35, 1 - absoluteDistance * 0.42),
+              zIndex: 100 - Math.round(absoluteDistance * 10),
+            });
+          });
+        };
+
+        applyProgress(0);
+        const trigger = ScrollTrigger.create({
+          trigger: stage,
+          start: "top top",
+          end: `+=${Math.max(2800, projects.length * 520)}`,
+          pin: true,
+          scrub: 0.65,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            applyProgress(self.progress);
+            const nextIndex = Math.round(
+              self.progress * (projects.length - 1),
+            );
+            setActiveIndex((current) =>
+              current === nextIndex ? current : nextIndex,
+            );
+          },
+        });
+        triggerRef.current = trigger;
+
+        return () => {
+          triggerRef.current = null;
+          trigger.kill();
+          gsap.set(frames, { clearProps: "all" });
+        };
+      },
+    );
+
+    return () => media.revert();
+  }, []);
+
+  const goToProject = (index: number) => {
+    setActiveIndex(index);
+    const trigger = triggerRef.current;
+    if (!trigger || projects.length < 2) return;
+
+    const progress = index / (projects.length - 1);
+    window.scrollTo({
+      top: trigger.start + (trigger.end - trigger.start) * progress,
+    });
+  };
 
   return (
-    <section id="projects" className="py-24 px-4 sm:px-6">
-      <div className="max-w-6xl mx-auto">
-        <SectionTitle
-          label="Projects"
-          title="Yang Sudah Saya Bangun"
-          description="Kumpulan project dari embedded systems, IoT, hingga desain hardware—masing-masing dengan ceritanya sendiri."
+    <section
+      id="projects"
+      className="sketch-section projects-section"
+      data-motion-section
+    >
+      <div className="sketch-container">
+        <SectionHeading
+          number="04"
+          eyebrow="Selected projects"
+          title="A walk through the prototype gallery."
+          description="Enam project yang merekam proses dari desain rangkaian, kontrol, hingga sistem IoT yang terhubung."
         />
+      </div>
 
-        {/* Filter */}
-        <div className="flex flex-wrap gap-2 mb-10">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-2 rounded-xl text-sm font-medium transition-all border ${
-                activeCategory === cat
-                  ? "bg-amber-500 text-white border-amber-500 shadow-md shadow-amber-200 dark:shadow-amber-900/30"
-                  : "bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 border-gray-200 dark:border-gray-800 hover:border-amber-300 dark:hover:border-amber-700"
+      <div ref={stageRef} className="project-story">
+        <div className="project-story__grid" aria-hidden="true" />
+        <div className="project-story__label">
+          <PaperLabel>Scroll / Gallery corridor</PaperLabel>
+          <span>
+            {String(activeIndex + 1).padStart(2, "0")} /{" "}
+            {String(projects.length).padStart(2, "0")}
+          </span>
+        </div>
+
+        <div className="project-gallery">
+          {projects.map((project, index) => (
+            <article
+              key={project.id}
+              ref={(element) => {
+                frameRefs.current[index] = element;
+              }}
+              className={`gallery-frame ${
+                activeIndex === index ? "is-active" : ""
               }`}
+              aria-hidden={activeIndex !== index}
             >
-              {cat}
-            </button>
+              <ProjectPreview
+                image={project.image}
+                imageAlt={project.imageAlt}
+                isPlaceholder={project.isPlaceholder}
+                category={project.category}
+                period={project.period}
+                sizes="58vw"
+              />
+            </article>
           ))}
         </div>
 
-        {/* Grid */}
-        <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <AnimatePresence mode="popLayout">
-            {filtered.map((project) => (
-              <ProjectCard key={project.id} project={project} />
+        <div className="project-story__info" aria-live="polite">
+          <span>
+            {String(activeProject.id).padStart(2, "0")} /{" "}
+            {activeProject.role}
+          </span>
+          <h3>{activeProject.name}</h3>
+          <p>{activeProject.description}</p>
+          <ProjectMeta project={activeProject} />
+        </div>
+
+        <div className="project-story__nav" aria-label="Pilih project">
+          {projects.map((project, index) => (
+            <button
+              key={project.id}
+              type="button"
+              className={activeIndex === index ? "is-active" : ""}
+              onClick={() => goToProject(index)}
+              aria-label={`Tampilkan ${project.name}`}
+              aria-pressed={activeIndex === index}
+            >
+              {String(index + 1).padStart(2, "0")}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="project-mobile-list sketch-container">
+        {projects.map((project, index) => (
+          <article
+            key={project.id}
+            id={`project-${project.id}`}
+            className="project-mobile-card"
+            data-sketch-reveal
+          >
+            <div className="project-mobile-card__number">
+              {String(index + 1).padStart(2, "0")}
+            </div>
+            <ProjectPreview
+              image={project.image}
+              imageAlt={project.imageAlt}
+              isPlaceholder={project.isPlaceholder}
+              category={project.category}
+              period={project.period}
+            />
+            <div className="project-mobile-card__body">
+              <span>{project.role}</span>
+              <h3>{project.name}</h3>
+              <p>{project.description}</p>
+              <ProjectMeta project={project} />
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className="project-archive sketch-container">
+        <header data-sketch-reveal>
+          <div>
+            <PaperLabel>Project index</PaperLabel>
+            <h3>Browse by discipline.</h3>
+          </div>
+          <div
+            className="project-filters"
+            role="group"
+            aria-label="Filter kategori project"
+          >
+            {categories.map((category) => (
+              <button
+                key={category}
+                type="button"
+                onClick={() => setActiveCategory(category)}
+                className={activeCategory === category ? "is-active" : ""}
+                aria-pressed={activeCategory === category}
+              >
+                {category}
+              </button>
             ))}
-          </AnimatePresence>
-        </motion.div>
+          </div>
+        </header>
+
+        <div className="project-archive__grid">
+          {filteredProjects.map((project) => (
+            <details key={project.id} className="archive-project">
+              <summary>
+                <span>{String(project.id).padStart(2, "0")}</span>
+                <strong>{project.name}</strong>
+                <small>{project.category}</small>
+                <ArrowDownRight size={18} aria-hidden="true" />
+              </summary>
+              <div>
+                <p>{project.description}</p>
+                <p>
+                  {project.period} / {project.role}
+                </p>
+                <ProjectMeta project={project} />
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+
+      <div className="field-notes sketch-container">
+        <header data-sketch-reveal>
+          <PaperLabel>Field notes / Coming soon</PaperLabel>
+          <h3>Ideas waiting in the margins.</h3>
+        </header>
+        <div className="field-notes__list">
+          {notes.map((note, index) => (
+            <article key={note.id} data-sketch-reveal>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <div>
+                <small>
+                  {note.category} / {note.readTime}
+                </small>
+                <h4>{note.title}</h4>
+                <p>{note.excerpt}</p>
+              </div>
+              <PaperLabel>Coming soon</PaperLabel>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

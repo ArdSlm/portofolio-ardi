@@ -1,120 +1,108 @@
-"use client";
+import Image from "next/image";
+import { Award, BriefcaseBusiness, Users } from "lucide-react";
+import { experiences, featuredWork } from "@/lib/data";
+import {
+  PaperLabel,
+  SectionHeading,
+} from "@/components/SketchPrimitives";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Briefcase, Building2, Calendar, MapPin, ChevronDown } from "lucide-react";
-import SectionTitle from "@/components/SectionTitle";
-import { experiences } from "@/lib/data";
-
-const typeColors: Record<string, string> = {
-  Academic: "bg-blue-100 dark:bg-blue-950/50 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-800/60",
-  Organization: "bg-purple-100 dark:bg-purple-950/50 text-purple-700 dark:text-purple-400 border-purple-200 dark:border-purple-800/60",
-  Mentoring: "bg-green-100 dark:bg-green-950/50 text-green-700 dark:text-green-400 border-green-200 dark:border-green-800/60",
+const featureIcons = {
+  Achievement: Award,
+  Project: BriefcaseBusiness,
+  Leadership: Users,
 };
-
-function ExperienceCard({ exp, index }: { exp: typeof experiences[0]; index: number }) {
-  const [expanded, setExpanded] = useState(index === 0);
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.5, delay: index * 0.07 }}
-      className="relative"
-    >
-      {/* Timeline line */}
-      <div className="absolute left-6 top-14 bottom-0 w-px bg-gradient-to-b from-amber-300 dark:from-amber-600 to-transparent" />
-
-      <div className="flex gap-4">
-        {/* Timeline dot */}
-        <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-md shadow-amber-200 dark:shadow-amber-900/30 relative z-10 mt-1">
-          <Briefcase size={20} className="text-white" />
-        </div>
-
-        {/* Card */}
-        <div className="flex-1 bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-shadow overflow-hidden">
-          <button
-            onClick={() => setExpanded(!expanded)}
-            className="w-full p-5 text-left"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <div className="flex flex-wrap items-center gap-2 mb-1">
-                  <h3 className="font-bold text-gray-900 dark:text-white text-base">
-                    {exp.role}
-                  </h3>
-                  <span className={`text-xs px-2 py-0.5 rounded-full border font-medium ${typeColors[exp.type]}`}>
-                    {exp.type}
-                  </span>
-                </div>
-                <div className="flex flex-wrap items-center gap-3 text-sm text-gray-500 dark:text-gray-400">
-                  <span className="flex items-center gap-1">
-                    <Building2 size={13} />
-                    {exp.company}
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <Calendar size={13} />
-                    {exp.period}
-                  </span>
-                  {exp.location && (
-                    <span className="flex items-center gap-1">
-                      <MapPin size={13} />
-                      {exp.location}
-                    </span>
-                  )}
-                </div>
-              </div>
-              <motion.div
-                animate={{ rotate: expanded ? 180 : 0 }}
-                transition={{ duration: 0.2 }}
-                className="text-gray-400 flex-shrink-0 mt-1"
-              >
-                <ChevronDown size={18} />
-              </motion.div>
-            </div>
-          </button>
-
-          <AnimatePresence>
-            {expanded && (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.3 }}
-                className="overflow-hidden"
-              >
-                <ul className="px-5 pb-5 space-y-2">
-                  {exp.bullets.map((bullet, i) => (
-                    <li key={i} className="flex gap-2.5 text-sm text-gray-600 dark:text-gray-400">
-                      <span className="w-1.5 h-1.5 rounded-full bg-amber-400 flex-shrink-0 mt-2" />
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-24 px-4 sm:px-6 bg-gray-50 dark:bg-gray-950/50">
-      <div className="max-w-6xl mx-auto">
-        <SectionTitle
-          label="Pengalaman"
-          title="Perjalanan Karir & Organisasi"
-          description="Dari laboratorium embedded systems, tim robotika, hingga berbagi ilmu sebagai mentor."
+    <section
+      id="experience"
+      className="sketch-section journey-section"
+      data-motion-section
+    >
+      <div className="sketch-container">
+        <SectionHeading
+          number="02"
+          eyebrow="Journey map"
+          title="Every build leaves a trail."
+          description="Perjalanan akademik, organisasi, robotika, dan mentoring yang membentuk cara saya bekerja."
         />
 
-        <div className="space-y-4 max-w-3xl">
-          {experiences.map((exp, i) => (
-            <ExperienceCard key={exp.id} exp={exp} index={i} />
-          ))}
+        <div className="journey-map">
+          <svg
+            viewBox="0 0 80 1200"
+            preserveAspectRatio="none"
+            className="journey-map__line"
+            aria-hidden="true"
+          >
+            <path
+              data-sketch-draw
+              d="M42 2C20 98 65 185 39 280C15 371 61 468 38 564C18 651 63 753 37 846C16 930 58 1031 41 1198"
+            />
+          </svg>
+
+          <div className="journey-map__entries">
+            {experiences.map((experience, index) => (
+              <article
+                key={experience.id}
+                className="journey-card"
+                data-sketch-reveal
+              >
+                <span className="journey-card__marker">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div className="journey-card__meta">
+                  <PaperLabel>{experience.period}</PaperLabel>
+                  <span>{experience.type}</span>
+                </div>
+                <h3>{experience.role}</h3>
+                <p className="journey-card__company">{experience.company}</p>
+                <p className="journey-card__location">{experience.location}</p>
+                <ul>
+                  {experience.bullets.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div className="studio-highlights">
+          <header data-sketch-reveal>
+            <PaperLabel>Pinned milestones</PaperLabel>
+            <p>Selected notes worth keeping above the desk.</p>
+          </header>
+          <div className="studio-highlights__grid">
+            {featuredWork.map((item, index) => {
+              const Icon =
+                featureIcons[item.type as keyof typeof featureIcons] ?? Award;
+              return (
+                <article
+                  key={item.id}
+                  className="highlight-note"
+                  data-sketch-reveal
+                >
+                  {index === 0 ? (
+                    <div className="highlight-note__visual" aria-hidden="true">
+                      <Image
+                        src="/projects/asv-funrace.svg"
+                        alt=""
+                        fill
+                        sizes="(max-width: 767px) 86vw, 25vw"
+                      />
+                    </div>
+                  ) : null}
+                  <div>
+                    <span>0{index + 1}</span>
+                    <Icon size={22} strokeWidth={1.5} aria-hidden="true" />
+                  </div>
+                  <small>{item.type}</small>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

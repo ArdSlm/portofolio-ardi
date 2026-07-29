@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Preview visual ASV Funrace 2025</title>
+  <desc id="desc">Ilustrasi abstrak robot kapal permukaan otonom di atas pola gelombang teknis.</desc>
+  <rect width="1600" height="1000" fill="#171715"/>
+  <g fill="none" stroke="#f5efe2" stroke-opacity=".18" stroke-width="4">
+    <path d="M0 580Q160 510 320 580T640 580T960 580T1280 580T1600 580"/>
+    <path d="M0 650Q160 580 320 650T640 650T960 650T1280 650T1600 650"/>
+    <path d="M0 720Q160 650 320 720T640 720T960 720T1280 720T1600 720"/>
+    <circle cx="800" cy="430" r="330"/><circle cx="800" cy="430" r="250"/>
+  </g>
+  <g stroke="#171715" stroke-width="12">
+    <path d="M420 520H1180L1030 710H570Z" fill="#f0aa18"/>
+    <path d="M610 520L690 335H910L990 520Z" fill="#f5efe2"/>
+    <path d="M800 335V180" stroke="#f0aa18"/>
+    <path d="M800 180L990 255L800 285Z" fill="#f0aa18"/>
+    <circle cx="710" cy="440" r="35" fill="#171715"/><circle cx="890" cy="440" r="35" fill="#171715"/>
+  </g>
+  <path d="M210 830H1390" stroke="#f0aa18" stroke-width="3" stroke-dasharray="14 18"/>
+  <text x="130" y="120" fill="#f5efe2" font-family="monospace" font-size="26" letter-spacing="7">PROJECT PREVIEW / FEATURED</text>
+  <text x="130" y="930" fill="#f5efe2" font-family="Arial,sans-serif" font-size="72" font-weight="700">ASV FUNRACE 2025</text>
+  <text x="1470" y="930" fill="#f0aa18" font-family="monospace" font-size="24" text-anchor="end">URDC / ACHIEVEMENT</text>
+</svg>

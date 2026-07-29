@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Preview visual PCB Full Wave Rectifier</title>
+  <desc id="desc">Ilustrasi abstrak diagram penyearah gelombang penuh dan jalur PCB.</desc>
+  <defs><pattern id="dots" width="48" height="48" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.5" fill="#f5efe2" fill-opacity=".2"/></pattern></defs>
+  <rect width="1600" height="1000" fill="#242420"/>
+  <rect width="1600" height="1000" fill="url(#dots)"/>
+  <g fill="none" stroke="#f5efe2" stroke-width="8">
+    <path d="M230 500H420L560 330L700 500L840 330L980 500H1370"/>
+    <path d="M230 500L560 670L840 670L980 500"/>
+  </g>
+  <g fill="#f0aa18" stroke="#242420" stroke-width="8">
+    <path d="M470 390L580 455L470 520Z"/><path d="M610 585L720 650L610 715Z"/>
+    <path d="M930 390L820 455L930 520Z"/><path d="M790 585L680 650L790 715Z"/>
+  </g>
+  <path d="M1150 430V570M1210 400V600" stroke="#f0aa18" stroke-width="14"/>
+  <circle cx="280" cy="500" r="55" fill="none" stroke="#f0aa18" stroke-width="8"/>
+  <text x="130" y="120" fill="#f5efe2" font-family="monospace" font-size="26" letter-spacing="7">PROJECT PREVIEW / 04</text>
+  <text x="130" y="930" fill="#f5efe2" font-family="Arial,sans-serif" font-size="67" font-weight="700">FULL WAVE RECTIFIER</text>
+  <text x="1470" y="930" fill="#f0aa18" font-family="monospace" font-size="24" text-anchor="end">PCB / ELECTRONICS</text>
+</svg>

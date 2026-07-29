@@ -1,18 +1,11 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: "Ardi Salim | Automation Engineering Portfolio",
+  title: "Ardi Salim — Automation Engineer",
   description:
-    "Portfolio pribadi Ardi Salim — mahasiswa Teknologi Rekayasa Otomasi UNDIP yang gemar membangun sistem embedded, IoT, dan robotika.",
+    "Portofolio Ardi Salim, mahasiswa Teknologi Rekayasa Otomasi UNDIP dengan fokus pada embedded systems, IoT, robotika, dan hardware.",
   keywords: [
     "Ardi Salim",
     "Automation Engineering",
@@ -26,21 +19,19 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Ardi Salim" }],
   openGraph: {
-    title: "Ardi Salim | Automation Engineering Portfolio",
+    title: "Ardi Salim — Automation Engineer",
     description:
-      "Mahasiswa Teknologi Rekayasa Otomasi yang gemar membangun sistem embedded, IoT, dan robotika.",
+      "Embedded systems, IoT, robotika, dan hardware untuk sistem otomasi yang terhubung.",
     type: "website",
   },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="id" suppressHydrationWarning>
-      <body className={`${inter.variable} font-sans antialiased bg-white dark:bg-gray-950 text-gray-900 dark:text-white`}>
+      <body className="antialiased">
         <Providers>{children}</Providers>
       </body>
     </html>

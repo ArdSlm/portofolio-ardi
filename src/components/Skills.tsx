@@ -1,84 +1,67 @@
-"use client";
-
-import { motion } from "framer-motion";
-import SectionTitle from "@/components/SectionTitle";
 import { skills } from "@/lib/data";
+import {
+  PaperLabel,
+  SectionHeading,
+} from "@/components/SketchPrimitives";
 
-const categoryColors: Record<string, { badge: string; label: string }> = {
-  "Embedded Systems": {
-    badge: "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-800/50",
-    label: "text-amber-600 dark:text-amber-500",
-  },
-  "Hardware & PCB": {
-    badge: "bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-400 border-purple-200 dark:border-purple-800/50",
-    label: "text-purple-600 dark:text-purple-500",
-  },
-  "Industrial Automation": {
-    badge: "bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-800/50",
-    label: "text-blue-600 dark:text-blue-500",
-  },
-  "Software & Tools": {
-    badge: "bg-green-50 dark:bg-green-950/40 text-green-700 dark:text-green-400 border-green-200 dark:border-green-800/50",
-    label: "text-green-600 dark:text-green-500",
-  },
-  "Web & Programming": {
-    badge: "bg-cyan-50 dark:bg-cyan-950/40 text-cyan-700 dark:text-cyan-400 border-cyan-200 dark:border-cyan-800/50",
-    label: "text-cyan-600 dark:text-cyan-500",
-  },
-  "Soft Skills": {
-    badge: "bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border-rose-200 dark:border-rose-800/50",
-    label: "text-rose-600 dark:text-rose-500",
-  },
-};
+function ToolSketch({ index }: { index: number }) {
+  const drawings = [
+    <path key="chip" d="M22 22H78V78H22ZM10 34H22M10 50H22M10 66H22M78 34H90M78 50H90M78 66H90M34 10V22M50 10V22M66 10V22M34 78V90M50 78V90M66 78V90M38 39H62V61H38Z" />,
+    <path key="board" d="M14 20H86V80H14ZM27 33H45V48H27ZM55 33H73M55 44H78M27 62H73M33 20V10M67 20V10M25 80V90M75 80V90" />,
+    <path key="factory" d="M12 82V42L35 56V39L58 54V24H86V82ZM22 67H31M44 67H53M67 67H77M66 24V13H78V24" />,
+    <path key="tools" d="M19 74L55 38M48 25L62 11L74 23L60 37M25 56L13 68L32 87L44 75M59 60L87 88M69 50L91 72" />,
+    <path key="code" d="M38 28L16 50L38 72M62 28L84 50L62 72M57 14L43 86" />,
+    <path key="people" d="M50 46C61 46 69 37 69 26C69 15 61 8 50 8C39 8 31 15 31 26C31 37 39 46 50 46ZM17 91C19 67 30 55 50 55C70 55 81 67 83 91M20 30C10 31 5 38 5 48C5 57 11 64 20 65M80 30C90 31 95 38 95 48C95 57 89 64 80 65" />,
+  ];
 
-function SkillBadge({ skill, badge }: { skill: string; badge: string }) {
   return (
-    <motion.span
-      whileHover={{ scale: 1.05 }}
-      className={`inline-flex items-center px-3 py-1.5 rounded-lg text-sm font-medium border transition-all cursor-default ${badge}`}
-    >
-      {skill}
-    </motion.span>
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      {drawings[index % drawings.length]}
+    </svg>
   );
 }
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-24 px-4 sm:px-6 bg-gray-50 dark:bg-gray-950/50">
-      <div className="max-w-6xl mx-auto">
-        <SectionTitle
-          label="Skills"
-          title="Yang Saya Kuasai"
-          description="Dari hardware hingga software—saya suka membangun sistem yang lengkap dari ujung ke ujung."
+    <section
+      id="skills"
+      className="sketch-section tools-section"
+      data-motion-section
+    >
+      <div className="sketch-container">
+        <SectionHeading
+          number="03"
+          eyebrow="Tools table"
+          title="Built with practical tools."
+          description="Kemampuan yang dipakai untuk membawa ide dari sketsa rangkaian menuju sistem yang bisa diuji."
         />
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {Object.entries(skills).map(([category, skillList], catIndex) => {
-            const colors = categoryColors[category] || {
-              badge: "bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-700",
-              label: "text-gray-600 dark:text-gray-400",
-            };
-
-            return (
-              <motion.div
-                key={category}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.4, delay: catIndex * 0.08 }}
-                className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-5 shadow-sm hover:shadow-md transition-shadow"
+        <div className="tool-board">
+          {Object.entries(skills).map(([category, skillList], index) => (
+            <article
+              key={category}
+              className="tool-card"
+              data-sketch-reveal
+            >
+              <div className="tool-card__top">
+                <ToolSketch index={index} />
+                <span>0{index + 1}</span>
+              </div>
+              <PaperLabel>{category}</PaperLabel>
+              <ul>
+                {skillList.map((skill) => (
+                  <li key={skill}>{skill}</li>
+                ))}
+              </ul>
+              <svg
+                viewBox="0 0 320 20"
+                className="tool-card__underline"
+                aria-hidden="true"
               >
-                <h3 className={`text-sm font-bold uppercase tracking-wide mb-4 ${colors.label}`}>
-                  {category}
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {skillList.map((skill) => (
-                    <SkillBadge key={skill} skill={skill} badge={colors.badge} />
-                  ))}
-                </div>
-              </motion.div>
-            );
-          })}
+                <path d="M3 11C76 3 156 17 317 8" />
+              </svg>
+            </article>
+          ))}
         </div>
       </div>
     </section>

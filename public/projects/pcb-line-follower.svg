@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Preview visual Desain PCB Line Follower Robot</title>
+  <desc id="desc">Ilustrasi abstrak papan sirkuit dengan jalur, pad, dan garis sensor.</desc>
+  <defs>
+    <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#171715" stroke-opacity=".13"/></pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="#d8c2ef"/>
+  <rect width="1600" height="1000" fill="url(#grid)"/>
+  <rect x="270" y="170" width="1060" height="650" rx="26" fill="#171715" stroke="#f3a712" stroke-width="8"/>
+  <g fill="none" stroke="#d8c2ef" stroke-width="8">
+    <path d="M350 300H590L690 400H940L1040 300H1250"/>
+    <path d="M350 690H540L660 570H980L1100 690H1250"/>
+    <path d="M520 300V470H400M1080 300V470H1200"/>
+  </g>
+  <g fill="#f3a712">
+    <circle cx="350" cy="300" r="25"/><circle cx="1250" cy="300" r="25"/><circle cx="350" cy="690" r="25"/><circle cx="1250" cy="690" r="25"/>
+    <rect x="685" y="435" width="230" height="110" rx="8"/>
+  </g>
+  <g fill="#d8c2ef"><circle cx="460" cy="610" r="22"/><circle cx="570" cy="610" r="22"/><circle cx="680" cy="610" r="22"/><circle cx="920" cy="610" r="22"/><circle cx="1030" cy="610" r="22"/><circle cx="1140" cy="610" r="22"/></g>
+  <text x="130" y="110" fill="#171715" font-family="monospace" font-size="26" letter-spacing="7">PROJECT PREVIEW / 02</text>
+  <text x="130" y="930" fill="#171715" font-family="Arial,sans-serif" font-size="72" font-weight="700">LINE FOLLOWER PCB</text>
+  <text x="1470" y="930" fill="#171715" font-family="monospace" font-size="24" text-anchor="end">EASYEDA / HARDWARE</text>
+</svg>

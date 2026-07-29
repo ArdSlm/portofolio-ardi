@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Preview visual Roboteam MAN 2 Tasikmalaya</title>
+  <desc id="desc">Ilustrasi abstrak robot transporter dan lintasan line follower.</desc>
+  <rect width="1600" height="1000" fill="#eee8dc"/>
+  <path d="M0 770C300 500 470 850 760 560S1230 280 1600 490" fill="none" stroke="#171715" stroke-width="70"/>
+  <path d="M0 770C300 500 470 850 760 560S1230 280 1600 490" fill="none" stroke="#f0aa18" stroke-width="8" stroke-dasharray="25 25"/>
+  <g transform="translate(520 315)">
+    <rect x="0" y="90" width="520" height="245" rx="24" fill="#171715"/>
+    <rect x="95" y="0" width="330" height="155" rx="15" fill="#f0aa18" stroke="#171715" stroke-width="8"/>
+    <circle cx="120" cy="345" r="82" fill="#f0aa18" stroke="#171715" stroke-width="25"/>
+    <circle cx="400" cy="345" r="82" fill="#f0aa18" stroke="#171715" stroke-width="25"/>
+    <circle cx="195" cy="78" r="18" fill="#171715"/><circle cx="325" cy="78" r="18" fill="#171715"/>
+    <path d="M205 115H315" stroke="#171715" stroke-width="10"/>
+  </g>
+  <text x="120" y="115" fill="#171715" font-family="monospace" font-size="26" letter-spacing="7">PROJECT PREVIEW / 06</text>
+  <text x="120" y="930" fill="#171715" font-family="Arial,sans-serif" font-size="72" font-weight="700">ROBOTEAM</text>
+  <text x="1480" y="930" fill="#171715" font-family="monospace" font-size="24" text-anchor="end">ROBOTICS / 2020—2023</text>
+</svg>

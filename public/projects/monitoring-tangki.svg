@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Preview visual Monitoring Tangki Air dan Kontrol Kipas IoT</title>
+  <desc id="desc">Ilustrasi abstrak tangki, gelombang sensor, data, dan koneksi IoT.</desc>
+  <rect width="1600" height="1000" fill="#b9d9d7"/>
+  <g fill="none" stroke="#171715" stroke-width="6">
+    <path d="M0 200H1600M0 800H1600" opacity=".15"/>
+    <path d="M260 210H790V770H260Z"/>
+    <path d="M260 500H790M300 545Q420 490 530 545T750 545V730H300Z" fill="#f3a712" stroke="none"/>
+    <path d="M525 110V210M450 125Q525 55 600 125M405 85Q525-30 645 85"/>
+    <circle cx="525" cy="125" r="18" fill="#171715"/>
+  </g>
+  <g fill="none" stroke="#171715" stroke-width="5">
+    <path d="M930 310H1350V690H930Z"/>
+    <path d="M990 590V510L1060 540V430L1130 470V360L1200 410V300"/>
+    <circle cx="990" cy="510" r="10" fill="#f3a712"/><circle cx="1060" cy="430" r="10" fill="#f3a712"/><circle cx="1130" cy="360" r="10" fill="#f3a712"/><circle cx="1200" cy="300" r="10" fill="#f3a712"/>
+  </g>
+  <text x="120" y="120" fill="#171715" font-family="monospace" font-size="26" letter-spacing="7">PROJECT PREVIEW / 03</text>
+  <text x="120" y="930" fill="#171715" font-family="Arial,sans-serif" font-size="72" font-weight="700">TANK MONITORING</text>
+  <text x="1480" y="930" fill="#171715" font-family="monospace" font-size="24" text-anchor="end">ESP8266 / IOT</text>
+</svg>

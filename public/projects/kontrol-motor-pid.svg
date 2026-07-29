@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Preview visual Kontrol Motor PID dengan Arduino</title>
+  <desc id="desc">Ilustrasi abstrak motor, loop kontrol, dan grafik respons PID.</desc>
+  <rect width="1600" height="1000" fill="#f0aa18"/>
+  <g fill="none" stroke="#171715" stroke-width="8">
+    <circle cx="520" cy="500" r="230"/>
+    <circle cx="520" cy="500" r="85"/>
+    <path d="M520 270V390M520 610V730M290 500H410M630 500H750"/>
+    <path d="M750 500H900V250H1370V750H900V500"/>
+    <path d="M960 640V560L1025 580V435L1090 470V360L1155 390V330L1220 340V320L1300 320"/>
+  </g>
+  <path d="M340 210Q520 80 700 210" fill="none" stroke="#f5efe2" stroke-width="20" stroke-linecap="round"/>
+  <path d="M680 160L710 215L650 220" fill="#f5efe2"/>
+  <text x="120" y="110" fill="#171715" font-family="monospace" font-size="26" letter-spacing="7">PROJECT PREVIEW / 05</text>
+  <text x="120" y="930" fill="#171715" font-family="Arial,sans-serif" font-size="72" font-weight="700">MOTOR PID CONTROL</text>
+  <text x="1480" y="930" fill="#171715" font-family="monospace" font-size="24" text-anchor="end">ARDUINO / CONTROL</text>
+</svg>
